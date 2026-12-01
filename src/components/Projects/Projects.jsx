@@ -1,9 +1,6 @@
-import dynamic from "next/dynamic";
 import { motion } from "motion/react";
 import { useTilt } from "@/hooks/useTilt";
 import style from "./style.module.scss";
-
-const SurfaceScene = dynamic(() => import("./SurfaceScene"), { ssr: false });
 
 const projects = [
   {
@@ -35,7 +32,6 @@ const projects = [
     tags: ["JavaScript", "Three.js", "D3.js", "Vite", "Vitest"],
     link: "https://github.com/HomelessAdrian/3D-graphices",
     linkLabel: "View on GitHub",
-    hasPreview: true,
   },
   {
     name: "Trello Clone",
@@ -47,7 +43,13 @@ const projects = [
       "Synchronized changes between users in real time with Firebase, with anonymous sign-in, invite links and Firestore security rules.",
       "Added card descriptions, comments, member assignment, search and filtering in a responsive layout.",
     ],
-    tags: ["React", "TypeScript", "Firebase", "React Query", "Styled Components"],
+    tags: [
+      "React",
+      "TypeScript",
+      "Firebase",
+      "React Query",
+      "Styled Components",
+    ],
     link: "https://github.com/HomelessAdrian/Trello-clone",
     linkLabel: "View on GitHub",
   },
@@ -75,8 +77,6 @@ const ProjectCard = ({ project }) => {
       </div>
 
       <p className={style.context}>{project.context}</p>
-
-      {project.hasPreview && <SurfaceScene className={style.preview} />}
 
       <ul className={style.bullets}>
         {project.bullets.map((bullet) => (
