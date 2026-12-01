@@ -1,0 +1,60 @@
+.dotPosition,
+.ringPosition {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  &[data-visible="true"] {
+    opacity: 1;
+  }
+}
+
+.dotPosition {
+  mix-blend-mode: difference;
+}
+
+.dot,
+.ring,
+.label {
+  position: absolute;
+  translate: -50% -50%;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: scale 0.3s ease;
+}
+
+.ring {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  transition: scale 0.4s ease, background-color 0.4s ease;
+}
+
+.label {
+  font-size: 11px;
+  font-family: var(--font-open-sans), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--foreground);
+}
+
+.dotPosition[data-hover="true"] .dot {
+  scale: 0;
+}
+
+.ringPosition[data-hover="true"] .ring {
+  scale: 2;
+  background: var(--accent-soft);
+}

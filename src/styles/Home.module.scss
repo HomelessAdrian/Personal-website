@@ -1,0 +1,12 @@
+.main {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+}
+
+.mainWrapper {
+  width: 100%;
+  max-width: 1400px;
+  padding: 20px clamp(20px, 5vw, 40px);
+}

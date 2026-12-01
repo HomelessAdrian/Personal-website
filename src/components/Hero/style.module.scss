@@ -1,0 +1,233 @@
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  padding: 60px clamp(24px, 6vw, 80px);
+}
+
+.heroWrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  gap: 64px;
+  align-items: center;
+}
+
+.content {
+  min-width: 0;
+}
+
+.photoWrap {
+  display: flex;
+  justify-content: center;
+}
+
+.orbit {
+  --photo-size: clamp(160px, 15vw, 240px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--photo-size) * 1.75);
+  height: calc(var(--photo-size) * 1.75);
+  margin: 0 calc(var(--photo-size) * -0.2);
+}
+
+.orbitScene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.photo {
+  flex-shrink: 0;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  box-shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.35);
+}
+
+.greeting {
+  font-size: 15px;
+  font-family: var(--font-open-sans), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+.name {
+  font-size: clamp(38px, 6vw, 64px);
+  font-family: var(--font-open-sans), sans-serif;
+  font-weight: 700;
+  color: var(--foreground);
+  line-height: 1.1;
+}
+
+.role {
+  font-size: clamp(20px, 3vw, 28px);
+  font-family: var(--font-open-sans), sans-serif;
+  font-weight: 700;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.description {
+  max-width: 620px;
+  margin-top: 24px;
+  font-size: 17px;
+  font-family: var(--font-open-sans), sans-serif;
+  font-weight: 400;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-left: 28px;
+  border-left: 1px solid var(--border);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.statNumber {
+  font-size: 30px;
+  font-family: var(--font-open-sans), sans-serif;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.statLabel {
+  font-size: 13px;
+  font-family: var(--font-open-sans), sans-serif;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.primaryButton,
+.secondaryButton {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 30px;
+  border-radius: 999px;
+  font-family: var(--font-open-sans), sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+
+.primaryButton {
+  background-color: var(--accent);
+  color: var(--accent-foreground);
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.secondaryButton {
+  background-color: transparent;
+  color: var(--foreground);
+  border-color: var(--border);
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.socials {
+  display: flex;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.socialLink {
+  font-family: var(--font-open-sans), sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 860px) {
+  .heroWrapper {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .content {
+    order: 1;
+  }
+
+  .photoWrap {
+    order: 2;
+    margin-top: 32px;
+  }
+
+  .orbit {
+    --photo-size: clamp(150px, 40vw, 220px);
+  }
+
+  .stats {
+    order: 3;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 32px;
+    padding: 28px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    min-height: auto;
+    padding: 48px 24px;
+  }
+
+  .stats {
+    gap: 20px 28px;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .primaryButton,
+  .secondaryButton {
+    justify-content: center;
+  }
+}
