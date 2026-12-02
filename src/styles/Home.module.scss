@@ -10,3 +10,9 @@
   max-width: 1400px;
   padding: 20px clamp(20px, 5vw, 40px);
 }
+
+@media (max-width: 640px) {
+  .mainWrapper {
+    padding: 8px 20px;
+  }
+}

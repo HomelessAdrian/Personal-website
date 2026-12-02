@@ -88,7 +88,8 @@ const SkillCard = ({ category, index }) => {
           >
             {name}
             <span className={style.tooltip} role="tooltip">
-              {years} experience
+              {years}
+              <span className={style.tooltipSuffix}> experience</span>
             </span>
           </span>
         ))}

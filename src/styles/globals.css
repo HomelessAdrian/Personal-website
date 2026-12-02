@@ -42,10 +42,21 @@ a {
   text-decoration: none;
 }
 
-@media (max-width: 640px) {
-  section[id] {
-    scroll-margin-top: 20px;
+section[id],
+#home {
+  scroll-margin-top: 88px;
+}
+
+@media (max-width: 720px) {
+  section[id],
+  #home {
+    scroll-margin-top: 76px;
   }
+}
+
+body {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
 html.custom-cursor,

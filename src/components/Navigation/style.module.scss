@@ -5,26 +5,24 @@
   width: 100%;
   display: flex;
   justify-content: center;
-  padding: 0 clamp(16px, 4vw, 40px);
   margin-bottom: 24px;
 }
 
+@mixin glass {
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 85%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
 .navWrapper {
+  @include glass;
   max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
   display: flex;
   align-items: center;
   gap: 2px;
-  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 6px;
-  background: color-mix(in srgb, var(--surface) 85%, transparent);
-  backdrop-filter: blur(12px);
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
 }
 
 .navItem {
@@ -39,8 +37,123 @@
   white-space: nowrap;
   transition: background-color 0.2s ease, color 0.2s ease;
 
-  &:hover {
+  &:hover,
+  &[aria-current="true"] {
     background: var(--accent-soft);
     color: var(--accent);
+  }
+}
+
+.mobileBar,
+.mobileMenu {
+  display: none;
+}
+
+.burger {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--foreground);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  &[data-open="true"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+
+    span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    span:nth-child(2) {
+      opacity: 0;
+    }
+
+    span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+}
+
+.mobileItem {
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-family: var(--font-open-sans), sans-serif;
+  font-size: 16px;
+  color: var(--foreground);
+  -webkit-tap-highlight-color: transparent;
+
+  &:active,
+  &[aria-current="true"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+}
+
+@media (max-width: 720px) {
+  .nav {
+    top: 12px;
+    justify-content: flex-end;
+    margin-bottom: 4px;
+    pointer-events: none;
+  }
+
+  .mobileBar,
+  .mobileMenu {
+    pointer-events: auto;
+  }
+
+  .navWrapper {
+    display: none;
+  }
+
+  .mobileBar {
+    @include glass;
+    display: flex;
+    border-radius: 999px;
+    padding: 4px;
+  }
+
+  .mobileMenu {
+    @include glass;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(240px, calc(100vw - 40px));
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger span {
+    transition: none;
   }
 }
