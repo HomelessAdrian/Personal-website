@@ -127,7 +127,6 @@
   }
 }
 
-/* Touch devices have no hover: show experience inline instead of a tooltip */
 @media (hover: none) {
   .tag {
     display: inline-flex;

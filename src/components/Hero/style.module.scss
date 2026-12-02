@@ -181,7 +181,6 @@
   }
 }
 
-/* Keep the name on one line wherever the text sits beside the photo */
 @media (min-width: 761px) {
   .name {
     white-space: nowrap;
@@ -229,7 +228,6 @@
     order: 0;
   }
 
-  /* The orbit canvas is 1.75x the photo; trim its empty top/bottom space */
   .orbit {
     --photo-size: clamp(140px, 42vw, 220px);
     margin: calc(var(--photo-size) * -0.18) 0;
@@ -286,7 +284,6 @@
     line-height: 1.55;
   }
 
-  /* Buttons side by side to save vertical space */
   .actions {
     flex-wrap: nowrap;
     gap: 10px;
