@@ -147,11 +147,34 @@
 
 @media (max-width: 640px) {
   .projects {
-    padding: 56px 24px;
+    padding: 32px 0;
+  }
+
+  .title {
+    margin-bottom: 32px;
   }
 
   .card {
-    padding: 24px;
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .name {
+    font-size: 19px;
+  }
+
+  .dates {
+    font-size: 13px;
+  }
+
+  .context,
+  .bullets li {
+    font-size: 14px;
+  }
+
+  .tag {
+    font-size: 12px;
+    padding: 5px 12px;
   }
 
   .preview {

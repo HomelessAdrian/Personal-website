@@ -110,10 +110,54 @@
 
 @media (max-width: 640px) {
   .skills {
-    padding: 56px 24px;
+    padding: 32px 0;
+  }
+
+  .title {
+    margin-bottom: 32px;
   }
 
   .grid {
     grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .card {
+    padding: 20px 16px;
+  }
+}
+
+@media (hover: none) {
+  .tag {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .tooltip,
+  .tag:hover .tooltip,
+  .tag:focus-visible .tooltip {
+    position: static;
+    transform: none;
+    opacity: 1;
+    padding: 0;
+    background: none;
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 400;
+
+    &::before {
+      content: "·";
+      margin-right: 6px;
+      color: var(--muted);
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .tooltipSuffix {
+    display: none;
   }
 }
